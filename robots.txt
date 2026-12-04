@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /thank-you.html
 
-Sitemap: https://www.google.com/search?q=https://vocal-coach.getnextfind.com/sitemap.xml
+Sitemap: https://vocal-coach.getnextfind.com/sitemap.xml
