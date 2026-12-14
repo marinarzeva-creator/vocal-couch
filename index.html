@@ -2730,6 +2730,31 @@ img,svg,video,canvas{display:block;vertical-align:middle;max-width:100%;height:a
       document.getElementById('thank-you-view').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+        // Отслеживание кликов по телефону, WhatsApp и Telegram для Google Ads / GTM
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') || '';
+      let eventName = null;
+      let method = null;
+      if (href.startsWith('tel:')) {
+        eventName = 'phone_click';
+        method = 'phone';
+      } else if (href.includes('wa.me/')) {
+        eventName = 'whatsapp_click';
+        method = 'whatsapp';
+      } else if (href.includes('t.me/')) {
+        eventName = 'telegram_click';
+        method = 'telegram';
+      }
+      if (eventName) {
+        if (typeof gtag === 'function') {
+          gtag('event', eventName, { event_category: 'engagement', event_label: href, method: method });
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: eventName, contact_method: method, contact_url: href });
+      }
+    });
   </script>
 
 </body>
